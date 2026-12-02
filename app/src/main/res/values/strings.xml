@@ -1,0 +1,154 @@
+<resources>
+    <string name="app_name">GeoCam Pro</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_camera">Camera</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="apply">Apply</string>
+    <string name="off">Off</string>
+    <string name="view_all">View All</string>
+
+    <!-- GPS Status & Accuracy -->
+    <string name="gps_status_ready">GPS Ready</string>
+    <string name="gps_status_searching">Searching</string>
+    <string name="gps_status_mock_warning">Mock Warning</string>
+    <string name="gps_status_off">GPS Off</string>
+    <string name="accuracy_high">High Accuracy</string>
+    <string name="accuracy_moderate">Moderate Accuracy</string>
+    <string name="accuracy_weak">Weak Signal</string>
+    <string name="mock_warning_short">Possible Mock Location</string>
+    <string name="clock_mismatch_short">Clock Mismatch</string>
+    <string name="authenticity_verified">No Mock GPS • Clock Synced</string>
+
+    <!-- Permissions -->
+    <string name="permission_camera_location_title">Camera &amp; Location Access</string>
+    <string name="permission_camera_location_message">GeoCam Pro needs Camera access to take full-resolution photos and Foreground Location access to stamp authentic GPS coordinates while you capture. Location is never tracked in the background.</string>
+    <string name="permission_grant_continue">Continue</string>
+
+    <!-- Home Screen -->
+    <string name="home_live_location_title">Live Location</string>
+    <string name="refresh_gps">Refresh GPS</string>
+    <string name="home_location_permission_needed">Location permission is required to read your live GPS coordinates and address.</string>
+    <string name="grant_location_permission">Grant Location Permission</string>
+    <string name="home_gps_disabled_message">Device GPS is turned off. Enable Location services for accurate geo-tagging.</string>
+    <string name="enable_device_gps">Enable Device GPS</string>
+    <string name="searching_gps_satellites">Acquiring GPS satellites…</string>
+    <string name="searching_gps_hint">Move near an open sky or window for faster high-accuracy lock.</string>
+    <string name="offline_coordinates_ready">Offline – Coordinates Ready</string>
+    <string name="offline_watermark_address">Coordinates Only – Offline Capture</string>
+    <string name="copy_coordinates">Copy Coordinates</string>
+    <string name="coordinates_copied">Coordinates copied to clipboard</string>
+    <string name="capture_geo_photo">Capture Geo-Photo</string>
+    <string name="capture_geo_photo_subtitle">100% original resolution with burned GPS stamp</string>
+    <string name="todays_captures_title">Today\'s Captures</string>
+    <string name="todays_captures_count">%1$d photos captured today</string>
+    <string name="no_captures_today_title">No captures today yet</string>
+    <string name="no_captures_today_subtitle">Tap Capture Geo-Photo above to take your first location-stamped photo.</string>
+    <string name="whatsapp_short">WhatsApp</string>
+
+    <!-- Camera Screen -->
+    <string name="toggle_grid">Toggle Grid</string>
+    <string name="toggle_flash">Toggle Flash</string>
+    <string name="switch_camera">Switch Camera</string>
+    <string name="add_note_chip">Add Note</string>
+    <string name="add_note_title">Add Capture Note</string>
+    <string name="add_note_hint">Optional 1-line remark (e.g., Ward 3 Inspection)</string>
+    <string name="camera_gps_searching_banner">Searching for live GPS fix… Move near open sky.</string>
+    <string name="camera_gps_disabled_banner">Device GPS is off. Tap here to enable Location.</string>
+    <string name="camera_mock_gps_warning">Possible Mock Location detected on this device.</string>
+    <string name="camera_weak_gps_banner">Weak GPS accuracy (%1$s) – Move near open sky or capture anyway</string>
+    <string name="error_waiting_for_gps">Waiting for fresh GPS fix… Move near open sky and try again.</string>
+    <string name="error_capture_failed">Capture failed</string>
+
+    <!-- Preview & Share -->
+    <string name="preview_integrity_saved">Saved in Original Quality • %1$s Accuracy</string>
+    <string name="share_on_whatsapp">Share on WhatsApp</string>
+    <string name="share_more">Share More</string>
+    <string name="open_in_maps_short">Maps</string>
+    <string name="retake">Retake</string>
+    <string name="share_photo_chooser">Share Geo-Tagged Photo</string>
+    <string name="share_multiple_chooser">Share Geo-Tagged Photos</string>
+
+    <!-- History & Detail -->
+    <string name="history_search_hint">Search address, locality, or note</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filter_all">All</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_yesterday">Yesterday</string>
+    <string name="filter_this_week">This Week</string>
+    <string name="filter_this_month">This Month</string>
+    <string name="filter_custom_range">Custom Date Range</string>
+    <string name="pending_addresses_banner">%1$d offline photo(s) waiting for street address</string>
+    <string name="fetch_pending_addresses">Fetch Pending Addresses</string>
+    <string name="resolved_addresses_success">Updated %1$d address(es)</string>
+    <string name="resolved_addresses_none">Could not resolve addresses. Check internet connection.</string>
+    <string name="history_empty_title">No geo-photos found</string>
+    <string name="history_empty_subtitle">Captured photos and search results will appear here.</string>
+    <string name="selected_count">%1$d selected</string>
+    <string name="clear_selection">Clear selection</string>
+    <string name="select_all">Select all</string>
+    <string name="share_selected">Share selected</string>
+    <string name="delete_selected">Delete selected</string>
+    <string name="delete_selected_title">Delete %1$d photo(s)?</string>
+    <string name="delete_selected_message">These photos will be permanently deleted from your device gallery and history.</string>
+    <string name="delete_photo_title">Delete this photo?</string>
+    <string name="delete_photo_message">This photo will be permanently deleted from Pictures/GeoCam and your history.</string>
+    <string name="detail_ist_capture_time">IST Capture Time</string>
+    <string name="detail_gps_satellite_time">GPS Satellite Time (IST)</string>
+    <string name="detail_full_address">Address</string>
+    <string name="detail_custom_note">Custom Note</string>
+    <string name="detail_coordinates">Coordinates</string>
+    <string name="detail_maps_url">Google Maps Link</string>
+    <string name="detail_accuracy">GPS Accuracy</string>
+    <string name="detail_resolution_size">Resolution &amp; File Size</string>
+
+    <!-- Settings & Watermark Studio -->
+    <string name="settings_title">Watermark Studio &amp; Settings</string>
+    <string name="watermark_studio_title">Watermark Studio</string>
+    <string name="watermark_template_label">Template</string>
+    <string name="template_minimal">Minimal Professional</string>
+    <string name="template_classic">Classic Location Card</string>
+    <string name="template_compact">Compact Corner</string>
+    <string name="template_glass">Modern Glass Banner</string>
+    <string name="template_clean_text">Clean Text Overlay</string>
+    <string name="watermark_position_label">Position</string>
+    <string name="position_bottom">Bottom</string>
+    <string name="position_top">Top</string>
+    <string name="watermark_card_style_label">Card Style</string>
+    <string name="style_dark">Dark</string>
+    <string name="style_light">Light</string>
+    <string name="style_transparent">Transparent</string>
+    <string name="watermark_font_size_label">Font Size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="watermark_opacity_label">Background Opacity</string>
+    <string name="watermark_fields_label">Visible Watermark Fields</string>
+    <string name="field_date_time">Date &amp; Time (IST)</string>
+    <string name="field_address">Geographical Address</string>
+    <string name="field_coordinates">Latitude &amp; Longitude</string>
+    <string name="field_accuracy">GPS Accuracy (±Xm)</string>
+    <string name="field_maps_url">Google Maps Link</string>
+    <string name="field_custom_note">Custom Note</string>
+    <string name="camera_gps_settings_title">Camera &amp; GPS</string>
+    <string name="setting_shutter_sound">Shutter Sound</string>
+    <string name="setting_grid_lines">3×3 Grid Lines</string>
+    <string name="setting_gps_threshold_label">Weak GPS Warning Threshold</string>
+    <string name="app_preferences_title">App Preferences</string>
+    <string name="setting_theme_label">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="setting_language_label">Language / भाषा</string>
+    <string name="storage_path_label">Original Quality Storage Folder</string>
+    <string name="privacy_disclaimer_title">Privacy &amp; GPS Reliability Disclaimer</string>
+    <string name="privacy_disclaimer_body">All photos and metadata are stored strictly offline on your device in Pictures/GeoCam/. GeoCam Pro does not upload photos, track background location, or collect analytics. GPS accuracy depends on sky visibility and device hardware; mock-location and clock-drift warnings reflect standard Android system signals.</string>
+</resources>

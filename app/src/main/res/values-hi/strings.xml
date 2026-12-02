@@ -1,0 +1,154 @@
+<resources>
+    <string name="app_name">GeoCam Pro</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_camera">कैमरा</string>
+    <string name="nav_history">इतिहास</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common -->
+    <string name="back">वापस</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएं</string>
+    <string name="apply">लागू करें</string>
+    <string name="off">बंद</string>
+    <string name="view_all">सभी देखें</string>
+
+    <!-- GPS Status & Accuracy -->
+    <string name="gps_status_ready">GPS तैयार</string>
+    <string name="gps_status_searching">खोज रहा है</string>
+    <string name="gps_status_mock_warning">नकली GPS चेतावनी</string>
+    <string name="gps_status_off">GPS बंद</string>
+    <string name="accuracy_high">उच्च सटीकता</string>
+    <string name="accuracy_moderate">मध्यम सटीकता</string>
+    <string name="accuracy_weak">कमजोर सिग्नल</string>
+    <string name="mock_warning_short">संभावित नकली लोकेशन</string>
+    <string name="clock_mismatch_short">समय असंगति</string>
+    <string name="authenticity_verified">कोई नकली GPS नहीं • घड़ी सिंक है</string>
+
+    <!-- Permissions -->
+    <string name="permission_camera_location_title">कैमरा और लोकेशन अनुमति</string>
+    <string name="permission_camera_location_message">पूर्ण-रिज़ॉल्यूशन फ़ोटो लेने के लिए कैमरा और फोटो पर सटीक GPS निर्देशांक अंकित करने के लिए फोरग्राउंड लोकेशन अनुमति आवश्यक है। बैकग्राउंड में लोकेशन कभी ट्रैक नहीं की जाती।</string>
+    <string name="permission_grant_continue">आगे बढ़ें</string>
+
+    <!-- Home Screen -->
+    <string name="home_live_location_title">लाइव लोकेशन</string>
+    <string name="refresh_gps">GPS रीफ़्रेश करें</string>
+    <string name="home_location_permission_needed">लाइव GPS निर्देशांक और पता पढ़ने के लिए लोकेशन अनुमति आवश्यक है।</string>
+    <string name="grant_location_permission">लोकेशन अनुमति दें</string>
+    <string name="home_gps_disabled_message">डिवाइस का GPS बंद है। सटीक जियो-टैगिंग के लिए लोकेशन सेवा चालू करें।</string>
+    <string name="enable_device_gps">डिवाइस GPS चालू करें</string>
+    <string name="searching_gps_satellites">GPS सैटेलाइट खोजे जा रहे हैं…</string>
+    <string name="searching_gps_hint">तेज़ और सटीक सिग्नल के लिए खुले आसमान या खिड़की के पास जाएं।</string>
+    <string name="offline_coordinates_ready">ऑफ़लाइन – निर्देशांक तैयार</string>
+    <string name="offline_watermark_address">केवल निर्देशांक – ऑफ़लाइन कैप्चर</string>
+    <string name="copy_coordinates">निर्देशांक कॉपी करें</string>
+    <string name="coordinates_copied">निर्देशांक क्लिपबोर्ड पर कॉपी हो गए</string>
+    <string name="capture_geo_photo">जियो-फ़ोटो कैप्चर करें</string>
+    <string name="capture_geo_photo_subtitle">100% मूल रिज़ॉल्यूशन और स्थायी GPS स्टैम्प के साथ</string>
+    <string name="todays_captures_title">आज के कैप्चर</string>
+    <string name="todays_captures_count">आज %1$d फ़ोटो लिए गए</string>
+    <string name="no_captures_today_title">आज अभी तक कोई फ़ोटो नहीं</string>
+    <string name="no_captures_today_subtitle">अपना पहला लोकेशन-स्टैम्प फ़ोटो लेने के लिए ऊपर दिए बटन पर टैप करें।</string>
+    <string name="whatsapp_short">WhatsApp</string>
+
+    <!-- Camera Screen -->
+    <string name="toggle_grid">ग्रिड बदलें</string>
+    <string name="toggle_flash">फ़्लैश बदलें</string>
+    <string name="switch_camera">कैमरा बदलें</string>
+    <string name="add_note_chip">नोट जोड़ें</string>
+    <string name="add_note_title">कैप्चर नोट जोड़ें</string>
+    <string name="add_note_hint">वैकल्पिक 1-लाइन टिप्पणी (जैसे: वार्ड 3 निरीक्षण)</string>
+    <string name="camera_gps_searching_banner">लाइव GPS सिग्नल खोजा जा रहा है… खुले आसमान के पास जाएं।</string>
+    <string name="camera_gps_disabled_banner">डिवाइस GPS बंद है। चालू करने के लिए यहां टैप करें।</string>
+    <string name="camera_mock_gps_warning">इस डिवाइस पर संभावित नकली लोकेशन का पता चला है।</string>
+    <string name="camera_weak_gps_banner">कमजोर GPS सटीकता (%1$s) – खुले आसमान के पास जाएं या फिर भी कैप्चर करें</string>
+    <string name="error_waiting_for_gps">नए GPS सिग्नल की प्रतीक्षा है… खुले आसमान के पास जाकर पुनः प्रयास करें।</string>
+    <string name="error_capture_failed">कैप्चर विफल रहा</string>
+
+    <!-- Preview & Share -->
+    <string name="preview_integrity_saved">मूल गुणवत्ता में सहेजा गया • %1$s सटीकता</string>
+    <string name="share_on_whatsapp">WhatsApp पर शेयर करें</string>
+    <string name="share_more">अन्य ऐप्स</string>
+    <string name="open_in_maps_short">मैप्स</string>
+    <string name="retake">दोबारा लें</string>
+    <string name="share_photo_chooser">जियो-टैग फ़ोटो शेयर करें</string>
+    <string name="share_multiple_chooser">जियो-टैग फ़ोटो शेयर करें</string>
+
+    <!-- History & Detail -->
+    <string name="history_search_hint">पता, क्षेत्र या नोट से खोजें</string>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_today">आज</string>
+    <string name="filter_yesterday">कल</string>
+    <string name="filter_this_week">इस सप्ताह</string>
+    <string name="filter_this_month">इस माह</string>
+    <string name="filter_custom_range">कस्टम दिनांक</string>
+    <string name="pending_addresses_banner">%1$d ऑफ़लाइन फ़ोटो के पते की प्रतीक्षा है</string>
+    <string name="fetch_pending_addresses">लंबित पते प्राप्त करें</string>
+    <string name="resolved_addresses_success">%1$d पता(पते) अपडेट किए गए</string>
+    <string name="resolved_addresses_none">पते प्राप्त नहीं हो सके। इंटरनेट कनेक्शन जांचें।</string>
+    <string name="history_empty_title">कोई जियो-फ़ोटो नहीं मिला</string>
+    <string name="history_empty_subtitle">आपके लिए गए फ़ोटो और खोज परिणाम यहां दिखाई देंगे।</string>
+    <string name="selected_count">%1$d चयनित</string>
+    <string name="clear_selection">चयन हटाएं</string>
+    <string name="select_all">सभी चुनें</string>
+    <string name="share_selected">चयनित शेयर करें</string>
+    <string name="delete_selected">चयनित हटाएं</string>
+    <string name="delete_selected_title">%1$d फ़ोटो हटाएं?</string>
+    <string name="delete_selected_message">ये फ़ोटो आपकी डिवाइस गैलरी और इतिहास से स्थायी रूप से हट जाएंगे।</string>
+    <string name="delete_photo_title">यह फ़ोटो हटाएं?</string>
+    <string name="delete_photo_message">यह फ़ोटो Pictures/GeoCam और आपके इतिहास से स्थायी रूप से हट जाएगा।</string>
+    <string name="detail_ist_capture_time">कैप्चर समय (IST)</string>
+    <string name="detail_gps_satellite_time">GPS सैटेलाइट समय (IST)</string>
+    <string name="detail_full_address">पूरा पता</string>
+    <string name="detail_custom_note">कस्टम नोट</string>
+    <string name="detail_coordinates">निर्देशांक</string>
+    <string name="detail_maps_url">Google Maps लिंक</string>
+    <string name="detail_accuracy">GPS सटीकता</string>
+    <string name="detail_resolution_size">रिज़ॉल्यूशन और फ़ाइल आकार</string>
+
+    <!-- Settings & Watermark Studio -->
+    <string name="settings_title">वॉटरमार्क स्टूडियो और सेटिंग्स</string>
+    <string name="watermark_studio_title">वॉटरमार्क स्टूडियो</string>
+    <string name="watermark_template_label">टेम्प्लेट</string>
+    <string name="template_minimal">मिनिमल प्रोफेशनल</string>
+    <string name="template_classic">क्लासिक लोकेशन कार्ड</string>
+    <string name="template_compact">कॉम्पैक्ट कॉर्नर</string>
+    <string name="template_glass">मॉडर्न ग्लास बैनर</string>
+    <string name="template_clean_text">क्लीन टेक्स्ट ओवरले</string>
+    <string name="watermark_position_label">स्थान</string>
+    <string name="position_bottom">नीचे</string>
+    <string name="position_top">ऊपर</string>
+    <string name="watermark_card_style_label">कार्ड स्टाइल</string>
+    <string name="style_dark">डार्क</string>
+    <string name="style_light">लाइट</string>
+    <string name="style_transparent">पारदर्शी</string>
+    <string name="watermark_font_size_label">फ़ॉन्ट आकार</string>
+    <string name="size_small">छोटा</string>
+    <string name="size_medium">मध्यम</string>
+    <string name="size_large">बड़ा</string>
+    <string name="watermark_opacity_label">पृष्ठभूमि पारदर्शिता</string>
+    <string name="watermark_fields_label">दिखने वाले वॉटरमार्क विवरण</string>
+    <string name="field_date_time">दिनांक और समय (IST)</string>
+    <string name="field_address">भौगोलिक पता</string>
+    <string name="field_coordinates">अक्षांश और देशांतर</string>
+    <string name="field_accuracy">GPS सटीकता (±Xm)</string>
+    <string name="field_maps_url">Google Maps लिंक</string>
+    <string name="field_custom_note">कस्टम नोट</string>
+    <string name="camera_gps_settings_title">कैमरा और GPS</string>
+    <string name="setting_shutter_sound">शटर ध्वनि</string>
+    <string name="setting_grid_lines">3×3 ग्रिड लाइनें</string>
+    <string name="setting_gps_threshold_label">कमजोर GPS चेतावनी सीमा</string>
+    <string name="app_preferences_title">ऐप प्राथमिकताएं</string>
+    <string name="setting_theme_label">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="setting_language_label">भाषा / Language</string>
+    <string name="storage_path_label">मूल गुणवत्ता स्टोरेज फ़ोल्डर</string>
+    <string name="privacy_disclaimer_title">गोपनीयता और GPS विश्वसनीयता सूचना</string>
+    <string name="privacy_disclaimer_body">सभी फ़ोटो और मेटाडेटा केवल आपके डिवाइस पर Pictures/GeoCam/ में ऑफ़लाइन सहेजे जाते हैं। GeoCam Pro कोई फ़ोटो अपलोड नहीं करता, बैकग्राउंड लोकेशन ट्रैक नहीं करता और कोई डेटा एकत्र नहीं करता। GPS सटीकता खुले आसमान और डिवाइस हार्डवेयर पर निर्भर करती है।</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "GeoCam Pro",
+  "description": "Precision GPS geo-tagged camera for field workers and everyday smartphone users. Captures full-resolution photos with authentic location watermarks and instant WhatsApp sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

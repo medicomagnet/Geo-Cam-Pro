@@ -1,4 +1,4 @@
-name: Build GeoCam Pro APK
+name: Build GeoCam Pro Android APK
 
 on:
   push:
@@ -6,205 +6,82 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
+          cache: 'npm'
 
-      - name: Set up JDK 17
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '17'
-
-      - name: Create package.json if missing
-        run: |
-          if [ ! -f "package.json" ]; then
-            cat << 'EOF' > package.json
-          {
-            "name": "geocam-pro",
-            "private": true,
-            "version": "1.0.0",
-            "type": "module",
-            "scripts": {
-              "dev": "vite",
-              "build": "tsc && vite build",
-              "preview": "vite preview"
-            },
-            "dependencies": {
-              "@capacitor/android": "^6.0.0",
-              "@capacitor/cli": "^6.0.0",
-              "@capacitor/core": "^6.0.0",
-              "@capacitor/geolocation": "^6.0.0",
-              "@capacitor/camera": "^6.0.0",
-              "lucide-react": "^0.344.0",
-              "react": "^18.2.0",
-              "react-dom": "^18.2.0"
-            },
-            "devDependencies": {
-              "@types/react": "^18.2.56",
-              "@types/react-dom": "^18.2.19",
-              "@vitejs/plugin-react": "^4.2.1",
-              "typescript": "^5.2.2",
-              "vite": "^5.1.4"
-            }
-          }
-          EOF
-          fi
-
-      - name: Create project source files if missing
-        run: |
-          mkdir -p src public
-          if [ ! -f "index.html" ]; then
-            cat << 'EOF' > index.html
-          <!DOCTYPE html>
-          <html lang="en">
-            <head>
-              <meta charset="UTF-8" />
-              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-              <title>GeoCam Pro</title>
-            </head>
-            <body>
-              <div id="root"></div>
-              <script type="module" src="/src/main.tsx"></script>
-            </body>
-          </html>
-          EOF
-          fi
-
-          if [ ! -f "vite.config.ts" ]; then
-            cat << 'EOF' > vite.config.ts
-          import { defineConfig } from 'vite';
-          import react from '@vitejs/plugin-react';
-          export default defineConfig({
-            plugins: [react()],
-          });
-          EOF
-          fi
-
-          if [ ! -f "tsconfig.json" ]; then
-            cat << 'EOF' > tsconfig.json
-          {
-            "compilerOptions": {
-              "target": "ES2020",
-              "useDefineForClassFields": true,
-              "lib": ["ES2020", "DOM", "DOM.Iterable"],
-              "module": "ESNext",
-              "skipLibCheck": true,
-              "moduleResolution": "bundler",
-              "allowImportingTsExtensions": true,
-              "resolveJsonModule": true,
-              "isolatedModules": true,
-              "noEmit": true,
-              "jsx": "react-jsx"
-            },
-            "include": ["src"]
-          }
-          EOF
-          fi
-
-          if [ ! -f "capacitor.config.ts" ]; then
-            cat << 'EOF' > capacitor.config.ts
-          import { CapacitorConfig } from '@capacitor/cli';
-          const config: CapacitorConfig = {
-            appId: 'com.geocam.pro',
-            appName: 'GeoCam Pro',
-            webDir: 'dist',
-            server: {
-              androidScheme: 'https'
-            }
-          };
-          export default config;
-          EOF
-          fi
-
-          if [ ! -f "src/main.tsx" ]; then
-            cat << 'EOF' > src/main.tsx
-          import React from 'react'
-          import ReactDOM from 'react-dom/client'
-          import App from './App.tsx'
-
-          ReactDOM.createRoot(document.getElementById('root')!).render(
-            <React.StrictMode>
-              <App />
-            </React.StrictMode>,
-          )
-          EOF
-          fi
-
-          if [ ! -f "src/App.tsx" ]; then
-            cat << 'EOF' > src/App.tsx
-          import React, { useState, useEffect } from 'react';
-          export default function App() {
-            const [location, setLocation] = useState<{lat: number; lng: number} | null>(null);
-            const [status, setStatus] = useState<string>('Initializing GeoCam Pro...');
-
-            useEffect(() => {
-              if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                  (pos) => {
-                    setLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-                    setStatus('GPS Location Acquired');
-                  },
-                  (err) => setStatus('GPS Error: ' + err.message)
-                );
-              } else {
-                setStatus('Geolocation not supported');
-              }
-            }, []);
-
-            return (
-              <div style={{ padding: 20, fontFamily: 'sans-serif', textAlign: 'center' }}>
-                <h1>📷 GeoCam Pro</h1>
-                <p>Geo Tagging Camera App</p>
-                <div style={{ margin: '20px 0', padding: 15, background: '#f0f0f0', borderRadius: 8 }}>
-                  <h3>Status: {status}</h3>
-                  {location && (
-                    <p>Latitude: {location.lat.toFixed(6)} | Longitude: {location.lng.toFixed(6)}</p>
-                  )}
-                </div>
-              </div>
-            );
-          }
-          EOF
-          fi
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build web assets
+      - name: Build Vite web bundle
         run: npm run build
 
-      - name: Add & Sync Capacitor Android
+      - name: Add Capacitor Android platform
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
-          npx cap sync android
 
-      - name: Grant Android Permissions
+      - name: Add required permissions to AndroidManifest.xml
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            sed -i '/<\/manifest>/i \    <uses-permission android:name="android.permission.CAMERA" />' $MANIFEST
-            sed -i '/<\/manifest>/i \    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />' $MANIFEST
-            sed -i '/<\/manifest>/i \    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />' $MANIFEST
-          fi
+          python3 - <<'EOF'
+          from pathlib import Path
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest_path.read_text(encoding="utf-8")
+          permissions = [
+              '<uses-permission android:name="android.permission.CAMERA" />',
+              '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+              '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+              '<uses-feature android:name="android.hardware.camera.any" android:required="false" />',
+          ]
+          missing = [p for p in permissions if p not in content]
+          if missing:
+              inject = "\n    ".join(missing)
+              content = content.replace("<application", f"    {inject}\n\n    <application", 1)
+              manifest_path.write_text(content, encoding="utf-8")
+          EOF
+
+      - name: Sync Capacitor Android project
+        run: npx cap sync android
+
+      - name: Apply custom GeoCam Pro launcher icons
+        run: |
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26
+          cp app/src/main/res/drawable/ic_geocam_foreground.png android/app/src/main/res/drawable/
+          cp app/src/main/res/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
+          cp app/src/main/res/drawable/ic_launcher_background.xml android/app/src/main/res/drawable/
+          cp app/src/main/res/mipmap-anydpi-v26/*.xml android/app/src/main/res/mipmap-anydpi-v26/
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p "android/app/src/main/res/mipmap-$d"
+            rm -f "android/app/src/main/res/mipmap-$d"/ic_launcher*.webp
+            cp "app/src/main/res/mipmap-$d"/ic_launcher*.png "android/app/src/main/res/mipmap-$d/"
+          done
 
       - name: Build Android Debug APK
+        working-directory: android
         run: |
-          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Upload app-debug.apk artifact
         uses: actions/upload-artifact@v4
         with:
           name: geocam-pro-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
