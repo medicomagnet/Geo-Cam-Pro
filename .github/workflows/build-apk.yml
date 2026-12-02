@@ -17,7 +17,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -68,7 +67,7 @@ jobs:
           cp app/src/main/res/drawable/ic_launcher_background.xml android/app/src/main/res/drawable/
           cp app/src/main/res/mipmap-anydpi-v26/*.xml android/app/src/main/res/mipmap-anydpi-v26/
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            mkdir -p "android/app/src/main/res/mipmap-$d"
+            mkdir -p android/app/src/main/res/mipmap-$d
             rm -f "android/app/src/main/res/mipmap-$d"/ic_launcher*.webp
             cp "app/src/main/res/mipmap-$d"/ic_launcher*.png "android/app/src/main/res/mipmap-$d/"
           done
